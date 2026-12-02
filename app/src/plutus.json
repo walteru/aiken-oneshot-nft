@@ -1,0 +1,113 @@
+{
+  "preamble": {
+    "title": "walteru/oneshot-nft",
+    "description": "Minting policy one-shot: un NFT único parametrizado por una OutputReference",
+    "version": "0.0.0",
+    "plutusVersion": "v3",
+    "compiler": {
+      "name": "Aiken",
+      "version": "v1.1.24+bacbeb3"
+    },
+    "license": "MIT"
+  },
+  "validators": [
+    {
+      "title": "oneshot.oneshot.mint",
+      "redeemer": {
+        "title": "redeemer",
+        "schema": {
+          "$ref": "#/definitions/oneshot~1Action"
+        }
+      },
+      "parameters": [
+        {
+          "title": "seed",
+          "schema": {
+            "$ref": "#/definitions/cardano~1transaction~1OutputReference"
+          }
+        },
+        {
+          "title": "token_name",
+          "schema": {
+            "$ref": "#/definitions/cardano~1assets~1AssetName"
+          }
+        }
+      ],
+      "compiledCode": "5901680101002229800aba2aba1aba0aab9faab9eaab9dab9a9bae0024888888896600264653001300900198049805000cdc3a400130090024888966002600460126ea800e2646644b300130050018acc004c034dd5003c00a2c80722b30013370e9001000c566002601a6ea801e00516403916402c80584c966002600860166ea801a2b3001323300100137586020601a6ea8010896600200314a115980099baf3011300e3754602200202b14a313300200230120014030807a266ebcdd30009ba63300e337606ea40253010101004bd6f7b63045282014899baf374c0026e98cc038cdd81ba90094c10120004bd6f7b6302014323233001001375660206022602260226022601a6ea80108966002003003899192cc004cdc8803000c56600266e3c01800626eacc04000a00a807226600800860280068070dd718070009808800a01e14bd6f7b63018051baa005375c601a60146ea800e2c8040601200260086ea802629344d95900201",
+      "hash": "68808c2e2ecea4661a6884dc97d27193674567e4c68704f348e9f342"
+    },
+    {
+      "title": "oneshot.oneshot.else",
+      "redeemer": {
+        "schema": {}
+      },
+      "parameters": [
+        {
+          "title": "seed",
+          "schema": {
+            "$ref": "#/definitions/cardano~1transaction~1OutputReference"
+          }
+        },
+        {
+          "title": "token_name",
+          "schema": {
+            "$ref": "#/definitions/cardano~1assets~1AssetName"
+          }
+        }
+      ],
+      "compiledCode": "5901680101002229800aba2aba1aba0aab9faab9eaab9dab9a9bae0024888888896600264653001300900198049805000cdc3a400130090024888966002600460126ea800e2646644b300130050018acc004c034dd5003c00a2c80722b30013370e9001000c566002601a6ea801e00516403916402c80584c966002600860166ea801a2b3001323300100137586020601a6ea8010896600200314a115980099baf3011300e3754602200202b14a313300200230120014030807a266ebcdd30009ba63300e337606ea40253010101004bd6f7b63045282014899baf374c0026e98cc038cdd81ba90094c10120004bd6f7b6302014323233001001375660206022602260226022601a6ea80108966002003003899192cc004cdc8803000c56600266e3c01800626eacc04000a00a807226600800860280068070dd718070009808800a01e14bd6f7b63018051baa005375c601a60146ea800e2c8040601200260086ea802629344d95900201",
+      "hash": "68808c2e2ecea4661a6884dc97d27193674567e4c68704f348e9f342"
+    }
+  ],
+  "definitions": {
+    "ByteArray": {
+      "title": "ByteArray",
+      "dataType": "bytes"
+    },
+    "Int": {
+      "dataType": "integer"
+    },
+    "cardano/assets/AssetName": {
+      "title": "AssetName",
+      "dataType": "bytes"
+    },
+    "cardano/transaction/OutputReference": {
+      "title": "OutputReference",
+      "description": "An `OutputReference` is a unique reference to an output on-chain. The `output_index`\n corresponds to the position in the output list of the transaction (identified by its id)\n that produced that output",
+      "anyOf": [
+        {
+          "title": "OutputReference",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": [
+            {
+              "title": "transaction_id",
+              "$ref": "#/definitions/ByteArray"
+            },
+            {
+              "title": "output_index",
+              "$ref": "#/definitions/Int"
+            }
+          ]
+        }
+      ]
+    },
+    "oneshot/Action": {
+      "title": "Action",
+      "anyOf": [
+        {
+          "title": "Mint",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": []
+        },
+        {
+          "title": "Burn",
+          "dataType": "constructor",
+          "index": 1,
+          "fields": []
+        }
+      ]
+    }
+  }
+}

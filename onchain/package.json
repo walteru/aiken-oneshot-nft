@@ -1,0 +1,25 @@
+{
+  "name": "oneshot-nft-onchain",
+  "version": "1.0.0",
+  "description": "Minting policy one-shot en Aiken",
+  "main": "index.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "check": "aiken check",
+    "build": "aiken build",
+    "fmt": "aiken fmt"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@aiken-lang/aiken": "^1.1.24"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}

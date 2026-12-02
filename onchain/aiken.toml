@@ -1,0 +1,23 @@
+name = "walteru/oneshot-nft"
+version = "0.0.0"
+compiler = "v1.1.24"
+plutus = "v3"
+license = "MIT"
+description = "Minting policy one-shot: un NFT único parametrizado por una OutputReference"
+
+[repository]
+user = "walteru"
+project = "aiken-oneshot-nft"
+platform = "github"
+
+[[dependencies]]
+name = "aiken-lang/stdlib"
+version = "v4.0.0"
+source = "github"
+
+[[dependencies]]
+name = "aiken-lang/fuzz"
+version = "v3.0.0"
+source = "github"
+
+[config]
